@@ -56,7 +56,7 @@ wsl --install
 
 ### Dockerのインストール
 
-[Docker Desktop for Windows のダウンロード](https://docs.docker.com/desktop/windows/install/)
+[Docker Desktop for Windows のダウンロード](https://docs.docker.com/desktop/windows/install/)  
 
 Dockerはminecraftサーバーやデータベースサーバーを動かすために必要です。  
 すでにDockerが入ってたら、下記のコマンドでdocker composeが入っているか確認してください。
@@ -67,11 +67,11 @@ docker-compose --version
 ## アカウントの作成
 ### GitHubアカウントの作成
 
-GitHubアカウントを持っていないなら[ここ](https://github.com/)から作成してください。
+GitHubアカウントを持っていないなら[ここ](https://github.com/)から作成してください。  
 
 ### discordアカウントの作成
 
-discordアカウントを持っていないなら[ここ](https://discord.com/register)から作成してください。
+discordアカウントを持っていないなら[ここ](https://discord.com/register)から作成してください。  
 
 ## アプリの設定
 ### DockerEngineの設定
@@ -79,7 +79,7 @@ discordアカウントを持っていないなら[ここ](https://discord.com/re
 Docker Desktopを起動しましょう。  
 `Docker Engine starting...`という表示がなくなってから、右上の歯車マークをクリックしてSettingsを開きます。  
 Docker Engineの書き込める場所に`"buildkit": true`となっていたら`"buildkit": false`に書き換えます。  
-![DockerEngine_Setting](/wiki/images/DockerEngine_Setting.png)
+![DockerEngine_Setting](images/DockerEngine_Setting.png)
 `Apply & Restart`を押します。  
 
 ### discordの設定
@@ -92,8 +92,8 @@ Docker Engineの書き込める場所に`"buildkit": true`となっていたら`
 
 何かプロジェクトが開かれていたら`File→Colose Project`で閉じます。  
 `Plugins→Marketplace`で`Scala`をインストールしましょう。  
-![IDEA_Plugin](wiki/images/IDEA_Plugin.png)
+![IDEA_Plugin](images/IDEA_Plugin.png)  
 再起動したら`Projects`の右上にある`Get from VCS`をクリックします。  
 `Repository URL`の`URL`に`https://github.com/GiganticMinecraft/SeichiAssist.git`と入力して`Clone`をクリックします。
 ダイアログが出てきたら`Trust Project`を選択します。  
-![IDEA_webhook](wiki/images/IDEA_webhook.png)
+![IDEA_webhook](images/IDEA_webhook.png)  
