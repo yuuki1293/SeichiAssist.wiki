@@ -1,78 +1,58 @@
 # 概要
-
 ここでは自分のwindwosPCにSeichiAssistのデバッグ環境を構築する方法を説明します。  
   
 このページはdiscordサーバー`マイクラプラグイン作成広場`(非公式)の`# seichiassistを動かそう`を元に書かれています。
 # 初めに準備するもの
 ## アプリケーションのインストール
 必要なアプリのダウンロードとインストールを行います。  
-
 ### JDKのインストール
-
 javaとJDKがインストールされていない場合はインストールします。  
   
 [javaダウンロード](https://java.com/ja/download/)  
 最新版をダウンロード。  
-
 [JDKダウンロード](https://adoptium.net/?variant=openjdk8)  
 OpenJDK 8 (LTS) が選択されていることを確認してダウンロード  
-
 JDKとはJava SE Development Kitの略称で、Java言語のコンパイルを行う時に必要なものです。  
-
 ### sbtのインストール
-
 [sbtダウンロード](https://www.scala-sbt.org/1.x/docs/Installing-sbt-on-Windows.html)  
 msi installerをクリックしましょう。  
-
+  
 sbtはScalaというプログラミング言語のビルドに必要です。  
 `SeichiAssist`の大部分はScalaで書かれています。  
-
 ### Gitのインストール
-
 [Gitダウンロード](https://git-scm.com/downloads)  
 インストールはデフォルト設定で問題ないです。
-
 ### IntelliJ IDEAのインストール
 IDEAと呼ばれています。  
 [IDEAのダウンロード](https://www.jetbrains.com/idea/download/)
-
+  
 minecraftのプラグインを記述する為のテキストエディタの一つです。  
 この鯖ではIDEAを使って開発しています  
-
+  
 無料のCommunity版をダウンロードしましょう。  
-
+  
 ここでは日本語化してない状態で進めるのでもし日本語化するなら適宜読み替えてください
-
 ### wslのインストール
-
 Dockerを動かすのに必要です。  
 PowerShellに下記のコマンドでインストールできます。  
-
 ```PowerShell
 wsl --install
 ```
-
 ### Dockerのインストール
-
 [Docker Desktop for Windows のダウンロード](https://docs.docker.com/desktop/windows/install/)  
-
+  
 Dockerはminecraftサーバーやデータベースサーバーを動かすために必要です。  
 すでにDockerが入ってたら、下記のコマンドでdocker composeが入っているか確認してください。
 ```PowerShell
 docker-compose --version
 ```
-
 ## アカウントの作成
 ### discordアカウントの作成
-
 discordアカウントを持っていないなら[ここ](https://discord.com/register)から作成してください。  
-
 # アプリの設定
 ここではアプリの設定をします。  
-この設定を間違えるとビルドできないので失敗したらここをもう一度確認してください。  
-
+この設定を間違えるとビルドできないのでもし失敗したらここをもう一度確認してください。  
 ## DockerEngineの設定
-
 Docker Desktopを起動しましょう。  
 `Docker Engine starting...`という表示がなくなってから、右上の歯車マークをクリックしてSettingsを開きます。  
 Docker Engineの書き込める場所に`"buildkit": true`があったら`"buildkit": false`に書き換えます。  
@@ -80,14 +60,10 @@ Docker Engineの書き込める場所に`"buildkit": true`があったら`"build
 ![DockerEngine_Setting](images/DockerEngine_Setting.png)
   
 `Apply & Restart`を押します。  
-
 ## discordの設定
-
 新しいサーバーを作成します。`オリジナルの作成→自分と友達のため`でよいです。  
 サーバー設定から`連携サービス→ウェブフックを作成`でウェブフックをコピーします。ウェブフックは後ほど使います。
-
 ## IDEAの設定
-
 何かプロジェクトが開かれていたら`File→Colose Project`で閉じます。  
 `Plugins→Marketplace`で`Scala`をインストールしましょう。  
   
@@ -103,7 +79,6 @@ Docker Engineの書き込める場所に`"buildkit": true`があったら`"build
 ![IDEA_webhook](images/IDEA_webhook.png)  
   
 IDEAではデフォルトで自動保存されるので×印を押して`config.yml`を閉じましょう。  
-
 # ビルド
 ## sbt assembly
 SeichiAssistをビルドします。  
@@ -130,7 +105,6 @@ PowerShellで
 sbt assembly
 ```
 を実行することでもビルドすることができます。  
-
 下記のように聞かれたらそのままエンターを押します。  
 ```PowerShell
 Create a new server? y/n (default y)
@@ -139,11 +113,10 @@ Create a new server? y/n (default y)
 SeichiAssistが入ったminecraftサーバーを構築します。  
 初回はネットワーク接続が必要です。  
 
-そこで下記のコマンドを実行するとソースコードがビルドされた後サーバーの構築が始まります。  
+IDEAの`Terminal`タブで下記のコマンドを実行するとソースコードがビルドされた後サーバーの構築が始まります。  
 ```PowerShell
 .\prepare-docker.bat
 ```
-
 初回はeulaに同意する必要があるため途中で終了します。  
 `docker/spigot/serverfiles/eula.txt`が生成されているので`eula=true`にしましょう。  
 `docker/spigot/eula.txt`は何もしなくてよいです。  
@@ -155,14 +128,12 @@ SeichiAssistが入ったminecraftサーバーを構築します。
 spigotb_1       | [01:50:31 INFO]: Done (53.638s)! For help, type "help" or "?"
 spigota_1       | [01:50:31 INFO]: Done (53.653s)! For help, type "help" or "?"
 ```
-
-Docker Desktopも確認してみましょう。  
+Docker Desktopを確認してみましょう。  
 この様になっていたら成功です。
   
 ![Docker_Containers](images/Docker_Containers.png)
   
 ## ガチャデータの格納
-
 まだDB(データベース)にガチャデータが登録されていないため、登録します。  
 まず以下の２つのファイルをダウンロードします。  
 - [gachadata.sql](https://redmine.seichi.click/attachments/download/895/gachadata.sql)  
@@ -185,15 +156,13 @@ Docker Desktopも確認してみましょう。
 一度Dockerでの構築が完了したら、Docker Desktopから`seichiassist`コンテナを`START`することでサーバーを立ち上げる事ができます。  
 終了するにはDocker Desktopから`seichiassist`を`STOP`します。  
 ソースコードを更新した際は`.\prepare-docker.bat`を実行することでプラグインを更新することができます。  
-
+  
 minecraftサーバーのコンソールは、PowerShellから`docker attach seichiassist_spigota_1`とコマンドを実行すると開けます。  
 何も表示されませんが、`say hello`と送信すると`[Server]`が`hello`と言います。  
-
 # SeichiAssistの動作確認
 それでは`SeichiAssist`が正しく動作しているか確認してみましょう。  
 `seichiassist`が`RUNNNING`になっているのを確認して、`minecraft` `ver1.12.2`を起動しましょう。  
 マルチプレイから、ホスト名を`localhost`にして接続します。  
-
 ## 整地ワールドを作成
 最初にログインした際にいるワールドは整地ワールドではないので整地量が増えません。  
 これから整地ワールドを作成してそこに移動します。  
