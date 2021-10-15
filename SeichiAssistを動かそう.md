@@ -19,7 +19,6 @@ javaとJDKがインストールされていない場合はインストールし�
 OpenJDK 8 (LTS) が選択されていることを確認してダウンロード  
 
 JDKとはJava SE Development Kitの略称で、Java言語のコンパイルを行う時に必要なものです。  
-JDKのダウンロードのやり方がよくわからない場合は[このサイト](https://www.gwtcenter.com/using-adoptopenjdk/amp "AdoptOpenJDKを使う")を参考にしてください。
 
 ### sbtのインストール
 
