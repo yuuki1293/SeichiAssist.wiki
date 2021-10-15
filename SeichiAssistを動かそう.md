@@ -26,7 +26,7 @@ JDKとはJava SE Development Kitの略称で、Java言語のコンパイルを�
 msi installerをクリックしましょう。  
 
 sbtはScalaというプログラミング言語のビルドに必要です。  
-SeichiAssistの大部分はScalaで書かれています。  
+`SeichiAssist`の大部分はScalaで書かれています。  
 
 ### Gitのインストール
 
@@ -70,7 +70,7 @@ discordアカウントを持っていないなら[ここ](https://discord.com/re
 
 # アプリの設定
 ここではアプリの設定をします。  
-この設定を間違えるとビルドできないので失敗したらここをもう一度確認して下さい。  
+この設定を間違えるとビルドできないので失敗したらここをもう一度確認してください。  
 
 ## DockerEngineの設定
 
