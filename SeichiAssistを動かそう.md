@@ -1,7 +1,7 @@
 # 概要
 ここでは自分のwindwosPCにSeichiAssistのデバッグ環境を構築する方法を説明する。  
   
-このページはdiscordサーバー「マイクラプラグイン作成広場」の`#seichiassistを動かそう`を元に書かれています。
+このページはdiscordサーバー「マイクラプラグイン作成広場」の`#seichiassistを動かそう`を参考にしています。
 # 初めに準備するもの
 ## アプリケーションのインストール
 必要なアプリのダウンロードとインストールを行います。  
@@ -37,14 +37,14 @@ discordアカウントを持っていないなら[ここ](https://discord.com/re
 この設定は必須なので間違えないように注意。  
 ## DockerEngineの設定
 Docker Desktopを起動する。  
-`Docker Engine starting...`という表示がなくなってから、右上の歯車マークをクリックしてSettingsを開きます。  
-Docker Engineの書き込める場所に`"buildkit": true`があったら`"buildkit": false`に書き換えます。  
+`Docker Engine starting...`という表示がなくなってから、右上の歯車マークをクリックしてSettingsを開く。  
+Docker Engineの書き込める場所に`"buildkit": true`があったら`"buildkit": false`に書き換える。  
   
 ![DockerEngine_Setting](images/DockerEngine_Setting.png)
   
-`Apply & Restart`を押します。  
+`Apply & Restart`を押す。  
 ## discordの設定
-新しいサーバーを作成します。`オリジナルの作成→自分と友達のため`でよいです。  
+新しいサーバーを作成します。`オリジナルの作成→自分と友達のため`。  
 サーバー設定から`連携サービス→ウェブフックを作成`でウェブフックをコピーする。ウェブフックは後ほど使う。
 ## IDEAの設定
 何かプロジェクトが開かれていたら`File→Colose Project`で閉じる。  
@@ -52,12 +52,12 @@ Docker Engineの書き込める場所に`"buildkit": true`があったら`"build
   
 ![IDEA_Plugin](images/IDEA_Plugin.png)  
   
-再起動したら`Projects`の右上にある`Get from VCS`をクリックする。  
+再起動したら`Projects`の右上にある`Get from VCS`をクリック。  
 `Repository URL`の`URL`に`https://github.com/GiganticMinecraft/SeichiAssist.git`と入力して`Clone`をクリック。
 ダイアログが出てきたら`Trust Project`を選択。  
   
 `src/main/resources/config.yml`をダブルクリックで開く。  
-153行目あたりの`notification: ""`に先ほど作ったdiscordのウェブフックを入力する。  
+`notification: ""`に先ほど作ったdiscordのウェブフックを入力する。  
   
 ![IDEA_webhook](images/IDEA_webhook.png)  
 # ビルド
@@ -132,14 +132,14 @@ Docker Desktopも確認してみる。
 一度Docker Desktopから`seichiassist`を`STOP`する。  
 ## Dockerの使用方法
 一度Dockerでの構築が完了したら、Docker Desktopから`seichiassist`コンテナーを`START`することでサーバーを立ち上げる事ができる。  
-終了するにはDocker Desktopから`seichiassist`を`STOP`します。  
+終了するにはDocker Desktopから`seichiassist`を`STOP`する。  
 ソースコードを更新した際は`.\prepare-docker.bat`を実行することでプラグインを更新できる。  
   
-minecraftサーバーのコンソールは、PowerShellから`docker attach seichiassist_spigota_1`とコマンドを実行すると開ける。  
-何も表示されないが、`say hello`を送信すると`[Server]`が`hello`と返ってくる。  
+minecraftサーバーのコンソールは、PowerShellから`docker attach seichiassist_spigota_1`（もしくは`docker attach seichiassist_spigotb_1`）とコマンドを実行すると開ける。  
+何も表示されないが、`say hello`を送信すると`[Server]`から`hello`と返ってくる。  
 # SeichiAssistの動作確認
 `SeichiAssist`が正しく動作しているかを確認する。  
-`seichiassist`が`RUNNNING`になっているのを確認して、`minecraft` `ver1.12.2`を起動する。  
+Docker Desktopで`seichiassist`が`RUNNING`になっているのを確認して、`minecraft` `ver1.12.2`を起動する。  
 マルチプレイから、ホスト名を`localhost`にして接続する。  
 ## 整地ワールドを作成
 ログインした際にいるワールドは整地ワールドではないので整地量が増えない。  
@@ -148,4 +148,4 @@ minecraftサーバーのコンソールは、PowerShellから`docker attach seic
 自分にop権限が与えられたら`mvcreate world_SW normal`とコマンドを打つ。  
 しばらく待つと`world_SW`というワールドが作成される。  
 `mvtp world_SW`とコマンドを打って整地ワールドに移動する。  
-整地量が増えていたら`SeichiAssist`の導入に成功。お疲れさまでした。
+ブロックを掘って整地量が増たら`SeichiAssist`の導入に成功している。
